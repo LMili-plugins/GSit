@@ -26,7 +26,7 @@ jobs:
       # settings.gradle.kts provisions them automatically.
 
       - name: Build plugin jar (core + all mcv modules)
-        run: ./gradlew --no-daemon -Ppaperweight.experimental.genSources=false pluginJarDev -x test --console=plain
+        run: bash gradlew --no-daemon -Ppaperweight.experimental.genSources=false pluginJarDev -x test --console=plain
 
       - name: Release jar
         uses: softprops/action-gh-release@v2
