@@ -1,0 +1,15 @@
+## environment -->
+.vscode
+.idea
+.fleet
+.DS_Store
+.claude/*
+!.claude/settings.json
+## environment <--
+
+## build -->
+*.iml
+build
+.gradle
+*.log
+## build <--
