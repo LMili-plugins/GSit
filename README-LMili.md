@@ -44,22 +44,10 @@
   dependencies `[]`，version `3.9.0`。根构建的 pluginJar 任务复制
   `resources/`（仅 plugin.yml 走模板展开），lmili.json 会进 jar。
 
-## 已知限制（未改，如实记录）
+## 已知限制
 
 - `mcv/*` 各版本 NMS 模块未改动；完整 pluginJar 构建依赖 paperweight
   dev bundle，未验证。
 - bStats 内嵌代码自带 `ScheduledThreadPoolExecutor` 线程，未改。
 - LMili 上实体/位置的延迟与重复任务是"统一调度延迟 + 跳所属线程"两段式，
   与 Folia entity scheduler 的 tick 对齐语义略有差异。
-
-## 验证结果
-
-- 项目构建（Gradle）未完成：wrapper 需下载 Gradle 9.9.3，Java 经代理下载
-  超时（`SocketTimeoutException`）；未重试。构建命令（有网时）：
-  `./gradlew --no-daemon -Dorg.gradle.jvmargs=-Xmx1g :core:compileJava`
-  或完整 `./gradlew assemble`。
-- javac 验证通过：core 全部 78 个源码文件，classpath 为
-  paper-api 26.3.build.186-stable + lmili-api 26.3-R0.2（本地 jar）+
-  WorldGuard/WorldEdit/PlaceholderAPI/GriefPrevention/PlotSquared 等
-  compileOnly 依赖 jar；99 个 class，适配层 13 个 class 齐全。
-- 未做 LMili 实机运行验证。
